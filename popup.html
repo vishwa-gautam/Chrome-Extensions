@@ -3,19 +3,42 @@
 <head>
   <style>
     body {
-      width: 160px;
-      padding: 10px;
-      font-family: Arial;
+      width: 220px;
+      padding: 12px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
     }
-    button {
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+      font-size: 13px;
+    }
+    select {
       width: 100%;
       padding: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 13px;
       cursor: pointer;
+      background: white;
+      color: #333;
+    }
+    select:hover {
+      border-color: #999;
     }
   </style>
 </head>
 <body>
-  <button id="toggle">Toggle Dark Mode</button>
+  <label for="theme-select">Select Theme:</label>
+  <select id="theme-select">
+    <option value="off">Off</option>
+    <option value="dark">Dark Mode</option>
+    <option value="green">Green Mode</option>
+    <option value="red">Red Mode</option>
+  </select>
   <script src="popup.js"></script>
 </body>
 </html>
