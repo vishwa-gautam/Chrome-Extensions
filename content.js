@@ -3,25 +3,28 @@ let currentTheme = 'off';
 
 const themes = {
   dark: {
-    bg: '#1a1a1a',
-    text: '#e0e0e0',
-    link: '#64b5f6',
-    border: '#404040',
-    imgFilter: 'brightness(0.9) contrast(1.1)'
+    bg: '#121212',
+    text: '#e6e6e6',
+    link: '#7fb3ff',
+    linkHover: '#a3c9ff',
+    border: '#2b2b2b',
+    imgFilter: 'brightness(0.9) contrast(1.05)'
   },
   green: {
-    bg: '#0d2b1a',
-    text: '#b8e6d5',
-    link: '#90ee90',
-    border: '#1a5c3a',
-    imgFilter: 'brightness(0.85) contrast(1.15) hue-rotate(120deg)'
+    bg: '#0f2a1c',
+    text: '#c7e9d6',
+    link: '#8fd9ff',
+    linkHover: '#b6e6ff',
+    border: '#1c4d38',
+    imgFilter: 'brightness(0.88) contrast(1.08) hue-rotate(110deg)'
   },
   red: {
-    bg: '#2b0a0a',
-    text: '#f0d0d0',
-    link: '#ff9999',
-    border: '#5c1a1a',
-    imgFilter: 'brightness(0.8) contrast(1.2) hue-rotate(-10deg)'
+    bg: '#2a0f12',
+    text: '#f3c8c8',
+    link: '#9cc3ff',
+    linkHover: '#c2dcff',
+    border: '#4a1f22',
+    imgFilter: 'brightness(0.85) contrast(1.1) hue-rotate(-8deg)'
   }
 };
 
@@ -43,14 +46,21 @@ function applyTheme(theme) {
       color: ${themeConfig.text} !important;
     }
 
-    * {
-      background-color: transparent !important;
+    body, body *:not(img):not(video):not(canvas):not(svg) {
+      background-color: ${themeConfig.bg} !important;
       color: ${themeConfig.text} !important;
       border-color: ${themeConfig.border} !important;
     }
 
-    a {
+    a, a * , a:visited, a:visited * {
       color: ${themeConfig.link} !important;
+    }
+
+    a:hover, a:focus, a:active,
+    a:hover *, a:focus *, a:active * {
+      color: ${themeConfig.linkHover} !important;
+      text-decoration: underline !important;
+      text-decoration-color: ${themeConfig.linkHover} !important;
     }
 
     button, input[type="button"], input[type="submit"] {
@@ -86,7 +96,7 @@ function removeTheme() {
   currentTheme = 'off';
 }
 
-// Load saved theme on content script load
+// Load saved settings on content script load
 chrome.storage.local.get('selectedTheme', (result) => {
   const theme = result.selectedTheme || 'off';
   if (theme !== 'off') {
